@@ -21,11 +21,13 @@ FetchContent_MakeAvailable(JUCE)
 add_library(rnnoise STATIC
   third_party/rnnoise/src/denoise.c
   third_party/rnnoise/src/rnn.c
-  third_party/rnnoise/src/rnn_data.c
-  third_party/rnnoise/src/rnn_reader.c
   third_party/rnnoise/src/pitch.c
   third_party/rnnoise/src/kiss_fft.c
   third_party/rnnoise/src/celt_lpc.c
+  third_party/rnnoise/src/nnet.c
+  third_party/rnnoise/src/nnet_default.c
+  third_party/rnnoise/src/parse_lpcnet_weights.c
+  third_party/rnnoise/src/rnnoise_tables.c
 )
 
 target_include_directories(rnnoise

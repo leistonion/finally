@@ -1,7 +1,6 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 #include <algorithm>
-#include <cstdio>
 #include <cmath>
 
 namespace
@@ -85,11 +84,7 @@ void CleanVoiceAudioProcessor::prepareToPlay(double sampleRate, int samplesPerBl
 
     if (modelFile.existsAsFile())
     {
-        if (auto* modelHandle = std::fopen(modelFile.getFullPathName().toRawUTF8(), "rb"))
-        {
-            customModel = rnnoise_model_from_file(modelHandle);
-            std::fclose(modelHandle);
-        }
+        customModel = rnnoise_model_from_filename(modelFile.getFullPathName().toRawUTF8());
         if (customModel == nullptr)
             juce::Logger::writeToLog("RNNoise model loading failed: " + modelFile.getFullPathName());
     }
